@@ -8,7 +8,7 @@
     
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/vendor/aos.css" />
-    <link rel="stylesheet" href="styles.css?v=portfolio-20261224">
+    <link rel="stylesheet" href="styles.css?v=portfolio-dayfold-20261224">
     <link rel="stylesheet" href="assets/vendor/css/fontawesome.min.css">
 
     <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -117,9 +117,11 @@
     <div class="project-grid">
         <article class="project-card" id="dayfold" data-aos="zoom-in-up">
             <div class="project-image dayfold-visual">
-                <button type="button" class="dayfold-screens-trigger dayfold-public-preview portfolio-action" data-portfolio-dialog="dayfold-screens-dialog" aria-haspopup="dialog" aria-label="View the Dayfold app preview">
-                    <img class="dayfold-lead" src="assets/portfolio/dayfold/sign-in.jpg" width="1004" height="2048" alt="" loading="lazy">
-                    <span class="dayfold-preview-label"><i class="fas fa-expand" aria-hidden="true"></i> App preview</span>
+                <button type="button" class="dayfold-screens-trigger portfolio-action" data-portfolio-dialog="dayfold-screens-dialog" aria-haspopup="dialog" aria-label="View all four Dayfold app screenshots">
+                    <img class="dayfold-side dayfold-side-left" src="assets/portfolio/dayfold/sign-in.jpg" width="1004" height="2048" alt="" loading="lazy">
+                    <img class="dayfold-lead" src="assets/portfolio/dayfold/itinerary.jpg" width="1004" height="2048" alt="" loading="lazy">
+                    <img class="dayfold-side dayfold-side-right" src="assets/portfolio/dayfold/map.jpg" width="1004" height="2048" alt="" loading="lazy">
+                    <span class="dayfold-gallery-affordance"><i class="fas fa-expand" aria-hidden="true"></i> <span>4 screens</span></span>
                 </button>
             </div>
             <div class="project-info">
@@ -324,13 +326,30 @@
         </div>
     </dialog>
 
-    <dialog id="dayfold-screens-dialog" class="portfolio-dialog dayfold-screens-dialog" aria-labelledby="dayfold-screens-title">
-        <button type="button" class="close-modal portfolio-action" data-dialog-close aria-label="Close Dayfold preview" autofocus>×</button>
-        <h2 class="accent" id="dayfold-screens-title">Dayfold app preview</h2>
-        <figure class="metricseed-full-screen dayfold-full-screen">
+    <dialog id="dayfold-screens-dialog" data-screenshot-gallery class="portfolio-dialog dayfold-screens-dialog" aria-labelledby="dayfold-screens-title">
+        <button type="button" class="close-modal portfolio-action" data-dialog-close aria-label="Close Dayfold screenshots" autofocus>×</button>
+        <h2 class="accent" id="dayfold-screens-title">Dayfold app screenshots</h2>
+        <figure class="metricseed-full-screen dayfold-full-screen" data-gallery-slide>
+            <img src="assets/portfolio/dayfold/itinerary.jpg" alt="Dayfold’s day-by-day itinerary with activity highlights and suggested stops" width="1004" height="2048" loading="lazy">
+            <figcaption>Day-by-day itinerary</figcaption>
+        </figure>
+        <figure class="metricseed-full-screen dayfold-full-screen" data-gallery-slide hidden>
+            <img src="assets/portfolio/dayfold/map.jpg" alt="Dayfold’s map view showing the selected hotel and a link to Google Maps" width="1004" height="2048" loading="lazy">
+            <figcaption>Explore the trip map</figcaption>
+        </figure>
+        <figure class="metricseed-full-screen dayfold-full-screen" data-gallery-slide hidden>
+            <img src="assets/portfolio/dayfold/local-transport.jpg" alt="Dayfold’s local transport view listing taxi and ride-app options" width="1004" height="2048" loading="lazy">
+            <figcaption>Local taxis and ride apps</figcaption>
+        </figure>
+        <figure class="metricseed-full-screen dayfold-full-screen" data-gallery-slide hidden>
             <img src="assets/portfolio/dayfold/sign-in.jpg" alt="Dayfold’s sign-in screen with a destination photograph and empty email and password fields" width="1004" height="2048" loading="lazy">
             <figcaption>Dayfold sign-in</figcaption>
         </figure>
+        <div class="metricseed-screen-controls">
+            <button type="button" class="details-link portfolio-action" data-gallery-step="-1" aria-label="Previous screenshot">‹ Previous</button>
+            <span data-gallery-position aria-live="polite">1 of 4</span>
+            <button type="button" class="details-link portfolio-action" data-gallery-step="1" aria-label="Next screenshot">Next ›</button>
+        </div>
     </dialog>
 
     <dialog id="dayfold-details-dialog" class="portfolio-dialog" aria-labelledby="dayfold-details-title">
@@ -358,6 +377,6 @@
             <section><h3>Development and acceptance</h3><p>The portfolio dashboard runs on demo data, not live customer tenants. The PostgreSQL work is at the development stage; independent native database and Windows acceptance are still open.</p></section>
         </div>
     </dialog>
-    <script src="scripts.js?v=portfolio-20261224"></script>
+    <script src="scripts.js?v=portfolio-dayfold-20261224"></script>
 </body>
 </html>

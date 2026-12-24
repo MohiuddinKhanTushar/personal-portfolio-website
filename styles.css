@@ -1247,9 +1247,6 @@ nav,
 /* Public release: responsive calls to action and the shareable Dayfold preview. */
 .metricseed-links { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.15rem; margin-top: .65rem; }
 .metricseed-links .details-link { display: inline-flex; gap: .45rem; align-items: center; margin: 0; min-height: 44px; }
-.dayfold-public-preview { display: flex; align-items: center; justify-content: center; gap: clamp(.65rem, 3vw, 1.4rem); }
-.dayfold-preview-label { color: #e7f9ef; font-weight: 700; font-size: .9rem; }
-.dayfold-preview-label i { margin-right: .25em; }
 button.menu-toggle { background: transparent; border: 0; padding: 8px; min-width: 44px; min-height: 44px; }
 button.menu-toggle:focus-visible { outline: 2px solid var(--accent-orange); outline-offset: 3px; }
 @media (max-width: 520px) {
@@ -1267,3 +1264,4 @@ button.menu-toggle:focus-visible { outline: 2px solid var(--accent-orange); outl
     .nav-links:not(.active) { visibility: hidden; }
     .nav-links.active { height: 100dvh; }
 }
+
