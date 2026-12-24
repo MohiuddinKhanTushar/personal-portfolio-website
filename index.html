@@ -7,10 +7,9 @@
     <title>Mohiuddin Khan | Solutions Developer</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="assets/vendor/aos.css" />
+    <link rel="stylesheet" href="styles.css?v=portfolio-20261224">
+    <link rel="stylesheet" href="assets/vendor/css/fontawesome.min.css">
 
     <link rel="icon" type="image/png" href="assets/favicon.png">
 </head>
@@ -25,15 +24,15 @@
             </a>
         </div>
 
-        <div class="menu-toggle" id="mobile-menu">
+        <button type="button" class="menu-toggle" id="mobile-menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-links">
             <span class="bar"></span>
             <span class="bar"></span>
             <span class="bar"></span>
-        </div>
+        </button>
 
-        <ul class="nav-links">
+        <ul class="nav-links" id="primary-links">
             <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
+            <li><a href="#featured-project">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
     </nav>
@@ -51,7 +50,7 @@
                     Meta-Certified Frontend Developer crafting meaningful digital experiences.
                 </p>
                 
-                <a href="#projects" class="scroll-indicator" data-aos="fade-up" data-aos-delay="2500">
+                <a href="#featured-project" class="scroll-indicator" data-aos="fade-up" data-aos-delay="2500">
                     <span>Explore Projects</span>
                     <div class="mouse"></div>
                 </a>
@@ -81,39 +80,90 @@
     </div>
 </section>
 
-        <section id="featured-project" class="featured-section" data-aos="fade-up">
+        <section id="featured-project" class="featured-section" data-aos="fade-up" aria-labelledby="metricseed-heading">
             <div class="featured-container">
                 <div class="featured-content">
                     <span class="accent-label">Featured Masterpiece</span>
-                    <h2>Merge Point: AI SaaS Engine</h2>
-                    <p>Turning information silos into automated intelligence. Merge Point is a sophisticated RAG-based platform that automates corporate tender drafting by grounding <strong>Google Gemini AI</strong> in a custom <strong>Pinecone</strong> vector database.</p>
-                    
-                    <ul class="featured-stats" style="list-style: none; padding: 0;">
-                        <li><i class="fas fa-brain"></i> RAG-Based Intelligence</li>
-                        <li><i class="fas fa-bolt"></i> 70% Faster Drafting</li>
-                        <li><i class="fas fa-shield-halved"></i> Enterprise Multi-tenancy</li>
-                        <li><i class="fas fa-sync"></i> europe-west2 Vector Sync</li>
+                    <h2 id="metricseed-heading">MetricSeed</h2>
+                    <p class="project-status">Social value platform · Pilot build</p>
+                    <p>MetricSeed brings social value commitments, delivery and reporting into one place. Its <strong>Local Impact Map</strong> shows where projects deliver benefits and which communities they reach.</p>
+                    <ul class="featured-stats portfolio-features">
+                        <li><i class="fas fa-list-check" aria-hidden="true"></i> Commitments and delivery</li>
+                        <li><i class="fas fa-map-location-dot" aria-hidden="true"></i> Local Impact Map</li>
+                        <li><i class="fas fa-chart-column" aria-hidden="true"></i> Impact reporting</li>
+                        <li><i class="fas fa-database" aria-hidden="true"></i> Vite and Firebase</li>
                     </ul>
-
                     <div class="featured-btns">
-                        <a href="https://quick-colby-d9d.notion.site/CASE-STUDY-Merge-Point-AI-Proposal-Engine-REPLACE-WITH-ACTUAL-ID" target="_blank" class="contact-btn">View Case Study</a>
-                        <a href="javascript:void(0)" onclick="openMergeDetails()" class="details-link">Technical Breakdown</a>
+                        <button type="button" class="contact-btn portfolio-action" data-portfolio-dialog="metricseed-promo-dialog" aria-haspopup="dialog"><i class="fas fa-play" aria-hidden="true"></i> Watch the promo</button>
+                        <button type="button" class="details-link portfolio-action" data-portfolio-dialog="metricseed-build-dialog" aria-haspopup="dialog">How It’s Built</button>
+                    </div>
+                    <div class="metricseed-links">
+                        <a href="https://metricseed-portfolio-sandbox.web.app/" target="_blank" rel="noopener noreferrer" class="details-link portfolio-action metricseed-demo"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Try the live demo</a>
+                        <a href="https://metricseed.com/" target="_blank" rel="noopener noreferrer" class="details-link metricseed-site"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> MetricSeed Website</a>
                     </div>
                 </div>
-                
-                <div class="featured-image fan-trigger">
-                     <div class="fan-container">
-                        <img src="assets/project-two-side1.png" class="fan-screen screen-left" alt="Knowledge Base">
-                        <img src="assets/project-two-side2.png" class="fan-screen screen-right" alt="AI Editor">
-                        <img src="assets/project-two.png" class="fan-main" alt="Merge Point Dashboard">
-                     </div>
-                </div>
+                <figure class="featured-image metricseed-gallery" aria-label="Three MetricSeed demo screenshots">
+                    <button type="button" class="metricseed-fan portfolio-action" data-portfolio-dialog="metricseed-screens-dialog" aria-haspopup="dialog" aria-label="View all three MetricSeed screenshots at full size">
+                        <img src="assets/portfolio/metricseed-projects.webp" class="metricseed-screen-left" alt="" width="1677" height="938" loading="lazy">
+                        <img src="assets/portfolio/metricseed-project.webp" class="metricseed-screen-right" alt="" width="1496" height="1051" loading="lazy">
+                        <img src="assets/portfolio/metricseed-impact-map.webp" class="metricseed-screen-main" alt="" width="1493" height="1054" loading="lazy">
+                    </button>
+                </figure>
             </div>
         </section>
         <section id="projects" class="projects-section">
     <h2 data-aos="fade-right">Selected Projects</h2>
 
     <div class="project-grid">
+        <article class="project-card" id="dayfold" data-aos="zoom-in-up">
+            <div class="project-image dayfold-visual">
+                <button type="button" class="dayfold-screens-trigger dayfold-public-preview portfolio-action" data-portfolio-dialog="dayfold-screens-dialog" aria-haspopup="dialog" aria-label="View the Dayfold app preview">
+                    <img class="dayfold-lead" src="assets/portfolio/dayfold/sign-in.jpg" width="1004" height="2048" alt="" loading="lazy">
+                    <span class="dayfold-preview-label"><i class="fas fa-expand" aria-hidden="true"></i> App preview</span>
+                </button>
+            </div>
+            <div class="project-info">
+                <h3>Dayfold</h3>
+                <p>A family holiday planner for trips that are already booked. Gemini suggests places to visit; travellers choose what to add to their daily itinerary and can swap a suggestion as plans change.</p>
+                <div class="project-meta">
+                    <p class="project-status">Mobile app · In development</p>
+                    <div class="project-tech" role="group" aria-label="Technologies">
+                        <i class="fab fa-react" role="img" aria-label="React Native" title="React Native"></i>
+                        <i class="fas fa-mobile-alt" role="img" aria-label="Expo" title="Expo"></i>
+                        <span class="tech-ts" role="img" aria-label="TypeScript" title="TypeScript">TS</span>
+                        <i class="fas fa-fire" role="img" aria-label="Firebase" title="Firebase"></i>
+                        <i class="fas fa-wand-magic-sparkles" role="img" aria-label="Gemini" title="Gemini"></i>
+                    </div>
+                    <div class="project-links-row">
+                        <button type="button" class="details-link portfolio-action" data-portfolio-dialog="dayfold-details-dialog" aria-haspopup="dialog" aria-label="Technical Details for Dayfold">Technical Details</button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="project-card" id="agentscope" data-aos="zoom-in-up">
+            <div class="project-image agentscope-visual">
+                <img class="agentscope-logo" src="assets/portfolio/agentscope-logo.webp" alt="" width="2048" height="682" loading="lazy">
+                <img class="agentscope-dashboard" src="assets/portfolio/agentscope-dashboard.webp" alt="AgentScope demo dashboard showing identity classifications, findings and customer environments" width="1243" height="1269" loading="lazy">
+            </div>
+            <div class="project-info">
+                <h3>AgentScope</h3>
+                <p>AgentScope is designed to help managed service providers see which AI agents and non-human identities are in each client environment, what they can access, and which permissions need review.</p>
+                <div class="project-meta">
+                    <a class="details-link portfolio-action agentscope-demo-link" href="https://agentscope-portfolio-sandbox.web.app/" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Try the live demo</a>
+                    <p class="project-status">AI security and governance · In development</p>
+                    <div class="project-tech" role="group" aria-label="Technologies">
+                        <i class="fab fa-node-js" role="img" aria-label="Node.js" title="Node.js"></i>
+                        <span class="tech-ts" role="img" aria-label="TypeScript" title="TypeScript">TS</span>
+                        <i class="fas fa-database" role="img" aria-label="PostgreSQL" title="PostgreSQL"></i>
+                    </div>
+                    <div class="project-links-row">
+                        <button type="button" class="details-link portfolio-action" data-portfolio-dialog="agentscope-details-dialog" aria-haspopup="dialog" aria-label="Technical Details for AgentScope">Technical Details</button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
         <article class="project-card" data-aos="zoom-in-up">
             <div class="project-image">
                 <img src="assets/project-one.png" alt="Merge Point Landing Page">
@@ -148,9 +198,7 @@
                     <i class="fas fa-fire"  title="Firebase / Firestore"></i>
                     <i class="fas fa-bolt"  title="Pinecone Vector DB"></i>
                     <i class="fab fa-github"></i>
-                    <span class="material-symbols-outlined gemini-font-icon" title="Google Gemini">
-                        magic_button
-                    </span>
+                    <i class="fas fa-wand-magic-sparkles" title="Google Gemini"></i>
                 </div>
                 <div class="project-links-row">
                     <a href="javascript:void(0)" class="details-link" onclick="openMergeDetails()">Technical Details</a>
@@ -172,9 +220,6 @@
                     <i class="fas fa-fire"  title="Firebase / Firestore"></i>
                     <i class="fas fa-database"></i>
                     <i class="fab fa-github"></i>
-                </div>
-                <div class="project-links-row">
-                    <a href="#" class="view-link">View Project</a>
                 </div>
             </div>
         </article>
@@ -225,9 +270,8 @@
 
 
 
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script src="scripts.js"></script>
+    <script src="assets/vendor/particles.min.js"></script>
+    <script src="assets/vendor/aos.js"></script>
 
     <div id="project-modal" class="modal">
     <div class="modal-content" data-aos="zoom-in">
@@ -236,5 +280,84 @@
             </div>
     </div>
 </div>
+    <dialog id="metricseed-screens-dialog" data-screenshot-gallery class="portfolio-dialog metricseed-screens-dialog" aria-labelledby="metricseed-screens-title">
+        <button type="button" class="close-modal portfolio-action" data-dialog-close aria-label="Close screenshots" autofocus>×</button>
+        <h2 class="accent" id="metricseed-screens-title">MetricSeed screenshots</h2>
+        <figure class="metricseed-full-screen" data-gallery-slide>
+            <img src="assets/portfolio/metricseed-impact-map.webp" alt="MetricSeed’s Local Impact Map dashboard" width="1493" height="1054" loading="lazy">
+            <figcaption>Local Impact Map</figcaption>
+        </figure>
+        <figure class="metricseed-full-screen" data-gallery-slide hidden>
+            <img src="assets/portfolio/metricseed-projects.webp" alt="MetricSeed’s searchable list of demo projects" width="1677" height="938" loading="lazy">
+            <figcaption>Projects dashboard</figcaption>
+        </figure>
+        <figure class="metricseed-full-screen" data-gallery-slide hidden>
+            <img src="assets/portfolio/metricseed-project.webp" alt="A MetricSeed demo project showing contracts and commitments" width="1496" height="1051" loading="lazy">
+            <figcaption>Project and commitments</figcaption>
+        </figure>
+        <div class="metricseed-screen-controls">
+            <button type="button" class="details-link portfolio-action" data-gallery-step="-1" aria-label="Previous screenshot">‹ Previous</button>
+            <span data-gallery-position aria-live="polite">1 of 3</span>
+            <button type="button" class="details-link portfolio-action" data-gallery-step="1" aria-label="Next screenshot">Next ›</button>
+        </div>
+    </dialog>
+
+    <dialog id="metricseed-promo-dialog" class="portfolio-dialog portfolio-video-dialog" aria-labelledby="metricseed-promo-title">
+        <button type="button" class="close-modal portfolio-action" data-dialog-close aria-label="Close promo video" autofocus>×</button>
+        <h2 class="accent" id="metricseed-promo-title">MetricSeed promo</h2>
+        <video id="metricseed-video" controls playsinline preload="none" poster="assets/portfolio/metricseed-impact-map.webp" width="1280" height="720" aria-label="MetricSeed promotional video with sound">
+            <source src="assets/portfolio/metricseed-promotion.mp4" type="video/mp4">
+            <a href="assets/portfolio/metricseed-promotion.mp4">Open the MetricSeed promotional video</a>
+        </video>
+    </dialog>
+
+    <dialog id="metricseed-build-dialog" class="portfolio-dialog" aria-labelledby="metricseed-build-title">
+        <button type="button" class="close-modal portfolio-action" data-dialog-close aria-label="Close MetricSeed details" autofocus>×</button>
+        <h2 class="accent" id="metricseed-build-title">Inside the MetricSeed build</h2>
+        <p class="tech-intro">A social value platform that connects what was promised on a project with what was delivered, where it happened and what teams can report.</p>
+        <dl class="tech-stack"><dt>Stack</dt><dd>Vite · Firebase Authentication · Firestore · Firebase Storage</dd></dl>
+        <div class="modal-grid tech-build-grid">
+            <section><h3>Commitments and outcomes</h3><p>I modelled commitments, delivery partners and outcomes separately. Assigning a partner to run a workshop doesn’t count as delivery. Teams record what actually happened against the original commitment.</p></section>
+            <section><h3>Local Impact Map</h3><p>The map adds location to the reporting workflow. Teams can see where activity was delivered, then review the relevant project and activity rather than reading a total with no local context.</p></section>
+            <section><h3>Application and data</h3><p>Vite builds the web interface. Firebase Authentication handles sign-in, Firestore stores the project and activity records, and Firebase Storage is used for files. The pilot has separate admin and manager workflows.</p></section>
+            <section><h3>Validation before launch</h3><p>The showcase uses demo data. The pilot build is still undergoing independent acceptance, including browser workflows and checks that permissions and saved records behave as intended.</p></section>
+        </div>
+    </dialog>
+
+    <dialog id="dayfold-screens-dialog" class="portfolio-dialog dayfold-screens-dialog" aria-labelledby="dayfold-screens-title">
+        <button type="button" class="close-modal portfolio-action" data-dialog-close aria-label="Close Dayfold preview" autofocus>×</button>
+        <h2 class="accent" id="dayfold-screens-title">Dayfold app preview</h2>
+        <figure class="metricseed-full-screen dayfold-full-screen">
+            <img src="assets/portfolio/dayfold/sign-in.jpg" alt="Dayfold’s sign-in screen with a destination photograph and empty email and password fields" width="1004" height="2048" loading="lazy">
+            <figcaption>Dayfold sign-in</figcaption>
+        </figure>
+    </dialog>
+
+    <dialog id="dayfold-details-dialog" class="portfolio-dialog" aria-labelledby="dayfold-details-title">
+        <button type="button" class="close-modal portfolio-action" data-dialog-close aria-label="Close Dayfold details" autofocus>×</button>
+        <h2 class="accent" id="dayfold-details-title">Dayfold: Technical Details</h2>
+        <p class="tech-intro">A mobile itinerary planner for families who have booked their travel and accommodation but still need to plan what to do each day.</p>
+        <dl class="tech-stack"><dt>Stack</dt><dd>React Native · Expo · TypeScript · Gemini · Firebase · Wikimedia</dd></dl>
+        <div class="modal-grid tech-build-grid">
+            <section><h3>Suggestions and saved plans</h3><p>Gemini proposes places to visit and restaurants, but suggestions stay separate from the saved plan. Travellers choose what to add, change meal times or opt to eat at their accommodation.</p></section>
+            <section><h3>Recalculating the day</h3><p>The Android test build supports several stops per day. Adding or removing a visit recalculates the timetable around existing bookings and airport transfers. Travel buffers are estimates rather than live journey times.</p></section>
+            <section><h3>Photos for any destination</h3><p>Instead of shipping a fixed image library, the app looks up the suggested place and destination on Wikimedia and shows up to five photos when matches are available. Firebase Authentication handles sign-in, and Firestore stores trip data.</p></section>
+            <section><h3>Testing on a real phone</h3><p>An early test showed that AI suggestions could pass a development check and still fail on a phone. After fixing the test device registration, suggestions worked on the device. Live restaurant suggestions and photo coverage still need verification.</p></section>
+        </div>
+    </dialog>
+
+    <dialog id="agentscope-details-dialog" class="portfolio-dialog" aria-labelledby="agentscope-details-title">
+        <button type="button" class="close-modal portfolio-action" data-dialog-close aria-label="Close AgentScope details" autofocus>×</button>
+        <h2 class="accent" id="agentscope-details-title">AgentScope: Technical Details</h2>
+        <p class="tech-intro">An AI security and governance platform designed for managed service providers that need to review AI agents and non-human identities across client environments.</p>
+        <dl class="tech-stack"><dt>Stack</dt><dd>Node.js · TypeScript · PostgreSQL development build</dd></dl>
+        <div class="modal-grid tech-build-grid">
+            <section><h3>Inventory and access review</h3><p>The demo brings agent and service identities, integrations and permissions into a portfolio view. Reviewers can move from a flagged finding to the relevant client environment and see what access needs a closer look.</p></section>
+            <section><h3>Database roles and migrations</h3><p>The Node.js backend separates the application role from the migration role, so normal app operations don’t need schema-change permissions. Versioned migrations track the steps needed to bring a database up to date.</p></section>
+            <section><h3>Keeping client context separate</h3><p>The PostgreSQL development build sets authorisation context within each transaction and resets connections before reuse. This is designed to prevent one request’s client context from carrying over to another.</p></section>
+            <section><h3>Development and acceptance</h3><p>The portfolio dashboard runs on demo data, not live customer tenants. The PostgreSQL work is at the development stage; independent native database and Windows acceptance are still open.</p></section>
+        </div>
+    </dialog>
+    <script src="scripts.js?v=portfolio-20261224"></script>
 </body>
 </html>

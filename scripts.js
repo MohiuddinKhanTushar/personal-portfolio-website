@@ -2,7 +2,7 @@
 function initPortfolio() {
     
     // 1. Initialize AOS (Animate on Scroll)
-    AOS.init({
+    window.AOS?.init({
         duration: 1000,
         once: true,
         offset: 50, // Triggers slightly earlier for a smoother feel
@@ -11,11 +11,11 @@ function initPortfolio() {
 
     // 2. Force AOS to detect the "Word by Word" spans immediately on load
     setTimeout(() => {
-        AOS.refresh();
+        window.AOS?.refresh();
     }, 100);
 
     // 3. Initialize Particles background
-    particlesJS("particles-js", {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) window.particlesJS?.("particles-js", {
         "particles": {
             "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
             "color": { "value": "#ff7300" },
@@ -74,16 +74,19 @@ window.addEventListener('load', initPortfolio);
 const menu = document.querySelector('#mobile-menu');
 const menuLinks = document.querySelector('.nav-links');
 
-menu.addEventListener('click', function() {
-    menu.classList.toggle('active');
-    menuLinks.classList.toggle('active');
+function setMenu(open) {
+    menu.classList.toggle('active', open);
+    menuLinks.classList.toggle('active', open);
+    menu.setAttribute('aria-expanded', String(open));
+}
+menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+menuLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        menu.focus();
+    }
 });
-
-// Close menu when a link is clicked (so it doesn't stay open over the section)
-document.querySelectorAll('.nav-links a').forEach(n => n.addEventListener('click', () => {
-    menu.classList.remove('active');
-    menuLinks.classList.remove('active');
-}));
 
 // Force page to scroll to top on reload
 if (history.scrollRestoration) {
@@ -150,20 +153,17 @@ function openMergeDetails() {
             </div>
             <div>
                 <h4><i class="fas fa-credit-card"></i> Revenue Logic</h4>
-                <p>Fully integrated Stripe Billing API with webhooks to manage automated seat-based licensing and subscription life cycles.</p>
+                <p>Built Stripe billing and webhook handling for subscriptions. End-to-end billing verification is still in progress.</p>
             </div>
             <div class="full-width">
                 <h4><i class="fas fa-vial"></i> The Result</h4>
-                <p>Reduced tender drafting time by 70% for initial users. The system maintains a 99.9% uptime using automated failover logic across Firebase and specialized microservices.</p>
+                <p>The prototype uses the organisation’s knowledge base to generate a first draft for a bid team to review and edit.</p>
             </div>
         </div>
 
         <div class="modal-actions">
             <a href="https://github.com/MohiuddinKhanTushar/merge-point-software" target="_blank" class="modal-btn github-btn">
                 <i class="fab fa-github"></i> View Repository
-            </a>
-            <a href="#" class="modal-btn notion-btn">
-                <i class="fas fa-book"></i> Documentation
             </a>
         </div>
     `;
@@ -183,3 +183,54 @@ window.addEventListener('click', function(event) {
 });
 
 window.scrollTo(0, 0);
+
+// Use native dialogs for focus trapping and Escape, with the original modal animation.
+document.querySelectorAll('[data-portfolio-dialog]').forEach((trigger) => {
+    const dialog = document.getElementById(trigger.dataset.portfolioDialog);
+    if (!dialog) return;
+    let previousOverflow = '';
+    const video = dialog.querySelector('video');
+    trigger.addEventListener('click', () => {
+        if (dialog.open) return;
+        previousOverflow = document.body.style.overflow;
+        dialog.showModal();
+        document.body.style.overflow = 'hidden';
+        if (video) {
+            video.currentTime = 0;
+            video.muted = false;
+            video.play().catch(() => { /* The native play control remains available. */ });
+        }
+    });
+    dialog.querySelector('[data-dialog-close]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+        const rect = dialog.getBoundingClientRect();
+        if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right ||
+            event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+        if (video) video.pause();
+        document.body.style.overflow = previousOverflow;
+        trigger.focus({ preventScroll: true });
+    });
+});
+
+document.querySelectorAll('[data-screenshot-gallery]').forEach((gallery) => {
+    const slides = [...gallery.querySelectorAll('[data-gallery-slide]')];
+    const position = gallery.querySelector('[data-gallery-position]');
+    if (!slides.length || !position) return;
+    let activeSlide = 0;
+    function changeSlide(step) {
+        activeSlide = (activeSlide + step + slides.length) % slides.length;
+        slides.forEach((slide, index) => { slide.hidden = index !== activeSlide; });
+        position.textContent = (activeSlide + 1) + ' of ' + slides.length;
+    }
+    gallery.querySelectorAll('[data-gallery-step]').forEach((button) => {
+        button.addEventListener('click', () => changeSlide(Number(button.dataset.galleryStep)));
+    });
+    gallery.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+            event.preventDefault();
+            changeSlide(event.key === 'ArrowLeft' ? -1 : 1);
+        }
+    });
+});

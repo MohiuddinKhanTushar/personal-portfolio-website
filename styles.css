@@ -928,3 +928,342 @@ nav,
     }
 }
 
+
+/* Portfolio project refresh: use the existing orange, graphite and card treatments. */
+#featured-project { scroll-margin-top: 110px; }
+.featured-content { min-width: 0; }
+.featured-content .project-status, .project-info .project-status {
+    color: var(--accent-orange);
+    font-size: .86rem;
+    font-weight: 700;
+    letter-spacing: .035em;
+    margin: 0 0 .75rem;
+}
+.portfolio-features { padding: 0; list-style: none; }
+.featured-btns { flex-wrap: wrap; }
+.project-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.dayfold-visual {
+    padding: .5rem;
+    background:
+        radial-gradient(ellipse at 88% 8%, #a9d8bd66, transparent 56%),
+        linear-gradient(132deg, #102421 4%, #23574b 50%, #429e82 100%);
+}
+.dayfold-screens-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(.22rem, .65vw, .65rem);
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: .2rem .55rem;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    cursor: zoom-in;
+}
+.dayfold-visual .dayfold-screens-trigger img {
+    width: auto;
+    max-width: 29%;
+    height: 88%;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 7px 16px #0007;
+    transform: none;
+    transition: transform .35s ease;
+}
+.dayfold-visual .dayfold-screens-trigger .dayfold-lead { height: 99%; z-index: 1; }
+.dayfold-visual .dayfold-screens-trigger .dayfold-side-left { transform: translateY(3%) rotate(-7deg); }
+.dayfold-visual .dayfold-screens-trigger .dayfold-side-right { transform: translateY(3%) rotate(7deg); }
+.dayfold-visual .dayfold-screens-trigger:is(:hover, :focus-visible) .dayfold-lead { transform: translateY(-2%) scale(1.02); }
+.dayfold-visual .dayfold-screens-trigger:is(:hover, :focus-visible) .dayfold-side-left { transform: translate(-4%, 3%) rotate(-9deg); }
+.dayfold-visual .dayfold-screens-trigger:is(:hover, :focus-visible) .dayfold-side-right { transform: translate(4%, 3%) rotate(9deg); }
+.dayfold-gallery-affordance {
+    position: absolute;
+    z-index: 2;
+    right: .15rem;
+    bottom: .1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .3rem .5rem;
+    border: 1px solid #ffffff3b;
+    border-radius: 6px;
+    background: #101716f2;
+    color: #fff;
+    font-size: .73rem;
+    font-weight: 700;
+}
+.dayfold-screens-dialog { width: min(94vw, 560px); }
+.dayfold-screens-dialog .dayfold-full-screen img { max-height: 57vh; }
+@media (prefers-reduced-motion: reduce) {
+    .dayfold-visual .dayfold-screens-trigger img { transition: none; }
+}
+.agentscope-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(ellipse at 88% 10%, #b293ff66, transparent 58%),
+        linear-gradient(132deg, #140e26 6%, #392260 52%, #7145b4 100%);
+}
+.agentscope-visual .agentscope-logo {
+    width: 23%;
+    height: auto;
+    margin-left: 3%;
+    object-fit: contain;
+}
+.agentscope-visual .agentscope-dashboard {
+    position: absolute;
+    top: 7%;
+    right: 3%;
+    width: 68%;
+    height: auto;
+    object-fit: contain;
+    transform-origin: top right;
+    border-radius: 6px 6px 0 0;
+    box-shadow: 0 5px 16px #10092080;
+}
+@media (max-width: 992px) {
+    .featured-container { gap: 2rem; }
+    .portfolio-features { text-align: left; }
+}
+@media (max-width: 400px) {
+    .portfolio-features { gap: .75rem; }
+    .featured-btns { gap: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #dayfold, #agentscope { transition: none; }
+}
+
+/* MetricSeed showcase and project overlays. */
+#featured-project {
+    min-height: auto;
+    padding-block: clamp(5rem, 11vw, 9.5rem);
+    background: linear-gradient(180deg, transparent, rgba(20, 20, 20, .97) 19%, rgba(20, 20, 20, .97) 81%, transparent);
+    border-bottom: 0;
+}
+.portfolio-action {
+    font-family: inherit;
+    cursor: pointer;
+}
+.details-link.portfolio-action, .close-modal.portfolio-action {
+    border: 0;
+    background: transparent;
+    padding-inline: 0;
+}
+.portfolio-action:focus-visible, .metricseed-site:focus-visible {
+    outline: 2px solid var(--accent-orange);
+    outline-offset: 4px;
+}
+.metricseed-site { gap: .45rem; margin-top: 1.15rem; flex-wrap: wrap; }
+#featured-project .featured-content { flex: .9 1 0; }
+.metricseed-gallery {
+    display: flex;
+    justify-content: center;
+    flex: 1.15 1 0;
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    pointer-events: auto;
+}
+.metricseed-fan {
+    position: relative;
+    display: block;
+    width: 84%;
+    max-width: 540px;
+    aspect-ratio: 1493 / 1054;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    cursor: zoom-in;
+}
+.metricseed-fan img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid #ffffff22;
+    background: #eaf5ee;
+    box-shadow: 0 16px 38px #0009;
+    transition: transform .6s cubic-bezier(.23, 1, .32, 1), filter .6s ease;
+}
+.metricseed-fan .metricseed-screen-left {
+    top: 14%;
+    z-index: 1;
+    transform: translateX(-14%) rotate(-7deg) scale(.91);
+    filter: brightness(.67);
+}
+.metricseed-fan .metricseed-screen-right {
+    z-index: 2;
+    transform: translate(14%, 6%) rotate(7deg) scale(.91);
+    filter: brightness(.57);
+}
+.metricseed-fan .metricseed-screen-main { z-index: 3; }
+.metricseed-fan:is(:hover, :focus-visible) .metricseed-screen-left {
+    transform: translate(-29%, -8%) rotate(-13deg) scale(.94);
+    filter: brightness(.94);
+}
+.metricseed-fan:is(:hover, :focus-visible) .metricseed-screen-right {
+    transform: translate(35%, 6%) rotate(13deg) scale(.92);
+    filter: brightness(.88);
+}
+.metricseed-fan:is(:hover, :focus-visible) .metricseed-screen-main { transform: translateY(-10px) scale(1.02); }
+@media (max-width: 992px) {
+    #featured-project .featured-content { flex: auto; }
+    .metricseed-gallery { flex: auto; margin: 1.5rem auto 0; max-width: 660px; }
+    .metricseed-fan { width: 76%; }
+    .metricseed-fan:is(:hover, :focus-visible) .metricseed-screen-left { transform: translate(-23%, -8%) rotate(-10deg) scale(.91); }
+    .metricseed-fan:is(:hover, :focus-visible) .metricseed-screen-right { transform: translate(23%, 6%) rotate(10deg) scale(.91); }
+}
+.project-meta { margin-top: auto; }
+.project-meta .project-tech {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin: 0 0 .22rem;
+    min-height: 1.35rem;
+}
+.project-meta .project-tech > * {
+    box-sizing: border-box;
+    display: inline-grid;
+    place-items: center;
+    width: 1.35rem;
+    min-width: 1.35rem;
+    height: 1.35rem;
+    line-height: 1;
+}
+.project-meta .agentscope-demo-link { margin: 0 0 .45rem; gap: .45rem; }
+.project-meta .project-status { margin: 0 0 .6rem; }
+.project-meta .project-links-row { padding-top: .55rem; }
+.metricseed-screens-dialog { width: min(94vw, 1100px); }
+.metricseed-full-screen { margin: 1rem 0 0; }
+.metricseed-full-screen img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 58vh;
+    margin: 0 auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+.metricseed-full-screen figcaption { color: var(--text-dim); text-align: center; margin-top: .65rem; }
+.metricseed-screen-controls { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-top: .6rem; }
+.metricseed-screen-controls button { min-height: 44px; }
+.tech-ts {
+    position: relative;
+    font-size: 0;
+    transition: color .3s ease, transform .3s ease;
+}
+.tech-ts::before {
+    content: '';
+    width: 1.13rem;
+    height: 1.13rem;
+    background: currentColor;
+    border-radius: 2px;
+}
+.tech-ts::after {
+    content: 'TS';
+    position: absolute;
+    right: .16rem;
+    bottom: .17rem;
+    color: var(--card-bg);
+    font-size: .62rem;
+    font-weight: 800;
+}
+.tech-ts:hover { color: var(--accent-orange); transform: translateY(-2px); }
+.agentscope-visual .agentscope-logo { border-radius: 0; }
+.portfolio-dialog {
+    box-sizing: border-box;
+    width: min(94vw, 800px);
+    max-height: 88vh;
+    margin: auto;
+    padding: clamp(1.25rem, 4vw, 3rem);
+    overflow: auto;
+    color: var(--text-main);
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 115, 0, .4);
+    border-radius: 20px;
+    box-shadow: 0 25px 50px #0008, 0 0 30px #ff73001a;
+}
+.portfolio-dialog[open] { animation: modalGrow .4s cubic-bezier(.175, .885, .32, 1.275); }
+.portfolio-dialog::backdrop { background: #0a0a0ab3; backdrop-filter: blur(12px); }
+.portfolio-dialog h2 { margin-right: 2.4rem; line-height: 1.16; }
+.portfolio-dialog p { line-height: 1.6; color: var(--text-dim); }
+.portfolio-dialog .close-modal { min-width: 42px; }
+.portfolio-video-dialog { width: min(94vw, 1000px); }
+.portfolio-video-dialog video {
+    display: block;
+    margin-top: 1.2rem;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #050505;
+    border-radius: 10px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .portfolio-dialog[open] { animation: none; }
+    .metricseed-fan img, .tech-ts { transition: none; }
+    .tech-ts:hover { transform: none; }
+}
+
+/* Expanded engineering write-ups inside the existing project dialogs. */
+.portfolio-dialog .tech-intro { margin: .85rem 0 1rem; max-width: 62ch; }
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .35rem .7rem;
+    margin: 0;
+    padding: .8rem 1rem;
+    border: 1px solid #ff730033;
+    border-radius: 9px;
+    background: #ff73000a;
+}
+.tech-stack dt { color: var(--accent-orange); font-weight: 700; }
+.tech-stack dd { margin: 0; color: var(--text-main); line-height: 1.5; }
+.tech-build-grid { gap: 1.1rem; }
+.tech-build-grid > section {
+    display: block;
+    padding: 1rem;
+    min-height: 0;
+    overflow: visible;
+    pointer-events: auto;
+    border: 1px solid #ffffff12;
+    border-radius: 10px;
+}
+.tech-build-grid h3 { margin: 0 0 .45rem; color: var(--accent-orange); font-size: 1rem; }
+.tech-build-grid p { margin: 0; }
+@media (max-width: 520px) {
+    .tech-build-grid { gap: .7rem; }
+    .tech-build-grid > section { padding: .8rem; }
+}
+
+/* Public release: responsive calls to action and the shareable Dayfold preview. */
+.metricseed-links { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.15rem; margin-top: .65rem; }
+.metricseed-links .details-link { display: inline-flex; gap: .45rem; align-items: center; margin: 0; min-height: 44px; }
+.dayfold-public-preview { display: flex; align-items: center; justify-content: center; gap: clamp(.65rem, 3vw, 1.4rem); }
+.dayfold-preview-label { color: #e7f9ef; font-weight: 700; font-size: .9rem; }
+.dayfold-preview-label i { margin-right: .25em; }
+button.menu-toggle { background: transparent; border: 0; padding: 8px; min-width: 44px; min-height: 44px; }
+button.menu-toggle:focus-visible { outline: 2px solid var(--accent-orange); outline-offset: 3px; }
+@media (max-width: 520px) {
+    .portfolio-dialog { max-height: 88dvh; }
+    .portfolio-dialog .close-modal { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    [data-aos] { opacity: 1 !important; transform: none !important; transition: none !important; }
+    html { scroll-behavior: auto !important; }
+}
+#about, #contact { scroll-margin-top: 100px; }
+@media (max-width: 992px) { .metricseed-links { justify-content: center; } }
+@media (max-width: 768px) {
+    #featured-project, #about, #contact { scroll-margin-top: 96px; }
+    .nav-links:not(.active) { visibility: hidden; }
+    .nav-links.active { height: 100dvh; }
+}
